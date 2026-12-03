@@ -23,6 +23,20 @@ request. For vision, it must support image_url content parts; text-only endpoint
 may reject screenshot input, in which case LLM status will show an error. You can
 omit screenshots per request using `include_screenshot: false`.
 
+## Make targets
+
+Run `make help` from the repository root. Set up `.env` as described above.
+For local development, activate your Python environment and run `make install`.
+
+- Run `make api` to start FastAPI at `http://127.0.0.1:8000`. Set `HOST` or
+  `PORT` on the Make command line to override the bind address or port.
+- Run `make cli URL=https://example.com/login OUT=report.json` for one scan.
+- Run `make rabbitmq` to start the broker in Docker, then run `make worker`
+  in a terminal to start the local consumer. Use `make rabbitmq-status` to
+  check the broker.
+- Run `make docker-up` for the full Compose stack. Use `make docker-logs`
+  to follow logs and `make docker-down` to stop the stack.
+
 ## CLI
 
 ```bash
