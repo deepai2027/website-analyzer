@@ -1,3 +1,5 @@
+import asyncio
+
 from .browser import inspect
 from .detectors import detect, forms_from_dom
 from .llm import run_llm
@@ -6,7 +8,7 @@ from .config import settings
 from .url_safety import validate_url
 
 async def analyze(url, include_screenshot=True):
-    validate_url(url,settings.allow_private_networks)
+    await asyncio.to_thread(validate_url, url, settings.allow_private_networks)
     browser=await inspect(url,include_screenshot)
     dom=browser.get("dom") or {}
     captcha,anti,cookie=detect(dom)
